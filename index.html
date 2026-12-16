@@ -241,6 +241,25 @@ html[data-layout=mobile] .tablescroll{max-height:440px}
 html[data-layout=mobile] table.map{font-size:11.5px}
 html[data-layout=mobile] table.map th,html[data-layout=mobile] table.map td{padding:5px 6px}
 html[data-layout=mobile] footer{font-size:12px}
+
+/* ===== 跑馬燈 Marquee ===== */
+.ticker{display:flex;align-items:center;gap:0;margin-top:14px;border-radius:999px;overflow:hidden;padding:0;
+  --fill-a:var(--panel);--fill-b:var(--panel2);box-shadow:var(--shadow)}
+.ticker .lab{flex:none;align-self:stretch;display:flex;align-items:center;gap:6px;padding:0 16px;font-weight:900;font-size:13px;white-space:nowrap;
+  color:#1d1300;background:linear-gradient(135deg,#ffe066,#ffb703);border-radius:999px 0 0 999px}
+.ticker .lab small{font-weight:700;font-size:11px;opacity:.8}
+.ticker .view{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.ticker .track{display:flex;width:max-content;animation:marquee var(--dur,400s) linear infinite}
+.ticker:hover .track{animation-play-state:paused}
+.ticker .it{display:flex;align-items:baseline;gap:8px;white-space:nowrap;padding:10px 0;font-size:14.5px}
+.ticker .it b{font-weight:800;color:var(--strong)}
+.ticker .it .en{font-size:12.5px}
+.ticker .sep{margin:0 22px;color:#ffc83d;font-size:14px}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker .track{animation:none}.ticker .view{overflow-x:auto}}
+html[data-layout=mobile] .ticker .lab{padding:0 11px;font-size:12px}
+html[data-layout=mobile] .ticker .lab small{display:none}
+html[data-layout=mobile] .ticker .it{font-size:13.5px}
 </style>
 </head>
 <body>
@@ -271,6 +290,11 @@ html[data-layout=mobile] footer{font-size:12px}
       </div>
     </div>
   </header>
+
+  <div class="ticker shine" aria-label="運動健康標語 Health & fitness slogans">
+    <div class="lab">🏃 健康標語<small>Fit Tips</small></div>
+    <div class="view"><div class="track" id="track"></div></div>
+  </div>
 
   <section class="grid">
     <div class="card shine">
@@ -588,6 +612,17 @@ $('need').addEventListener('click',ev=>{
 });
 
 setState(state.luck,state.energy);
+
+/* ===== 跑馬燈 Marquee ===== */
+const SLOGANS = [["每天走一步，健康多一分", "Every step today adds to your health"], ["動起來，就是最好的開始", "Getting moving is the best start"], ["汗水不會說謊", "Sweat never lies"], ["堅持比速度更重要", "Consistency beats speed"], ["今天的努力，是明天的體力", "Today's effort is tomorrow's stamina"], ["走出門，世界就變大了", "Step outside and the world gets bigger"], ["運動是送給自己最好的禮物", "Exercise is the best gift to yourself"], ["慢慢跑，也是在前進", "Running slowly is still moving forward"], ["身體是你唯一的家，好好照顧它", "Your body is your only home — take care of it"], ["多喝水，少久坐", "Drink more water, sit less"], ["睡好覺，是最好的恢復", "Good sleep is the best recovery"], ["不跟別人比，只跟昨天的自己比", "Compete only with yesterday's you"], ["一萬步，從第一步開始", "Ten thousand steps begin with the first"], ["熱身做足，受傷遠離", "Warm up well, stay injury-free"], ["呼吸新鮮空氣，讓心情也跑起來", "Fresh air gets your mood running too"], ["健康不是終點，是生活方式", "Health is a lifestyle, not a finish line"], ["再累，也要動一動", "Even when tired, move a little"], ["每一公里都算數", "Every kilometer counts"], ["運動讓壓力跑掉", "Let exercise run your stress away"], ["均衡飲食，能量滿格", "Balanced meals, full energy"], ["早起散步，喚醒整天活力", "A morning walk wakes up your whole day"], ["跑步不需要天份，只需要開始", "Running needs no talent, just a start"], ["拉筋伸展，身體更自由", "Stretch and feel free"], ["休息也是訓練的一部分", "Rest is part of training"], ["找個夥伴，一起動更有趣", "Move with a buddy — it's more fun"], ["少搭電梯，多走樓梯", "Take the stairs, skip the elevator"], ["流汗的感覺，就是活著的感覺", "Sweating feels like being alive"], ["小習慣，大改變", "Small habits, big changes"], ["量力而為，持之以恆", "Know your limits, keep going"], ["為自己跑，不只為數字跑", "Run for yourself, not just for numbers"], ["曬點太陽，補充好心情", "Catch some sun, recharge your mood"], ["今天還沒運動？現在開始也不晚", "Haven't moved today? It's not too late"], ["健康的身體，是最大的財富", "A healthy body is the greatest wealth"], ["抬頭挺胸，走路有自信", "Stand tall, walk with confidence"], ["運動前後記得補水", "Hydrate before and after exercise"], ["聽身體的聲音，不舒服就休息", "Listen to your body; rest when it hurts"], ["每天三十分鐘，健康一輩子", "Thirty minutes a day, healthy for life"], ["跑完的那一刻，一切都值得", "The finish line makes it all worth it"], ["放下手機，出去走走", "Put down your phone and go for a walk"], ["能量會用完，熱情不會", "Energy runs out, passion doesn't"], ["天氣不好？室內也能動", "Bad weather? Move indoors"], ["跑得遠，靠的是耐心", "Going far takes patience"], ["健康是一場長跑，不是衝刺", "Health is a marathon, not a sprint"], ["動一動，腦袋更清楚", "Move more, think clearer"], ["好好吃飯，好好跑步", "Eat well, run well"], ["別等明天，今天就出發", "Don't wait for tomorrow — start today"], ["每一滴汗，都在為你加分", "Every drop of sweat counts for you"], ["和朋友一起走，路就不遠", "With friends, the road feels short"], ["保持好奇，探索新路線", "Stay curious, explore new routes"], ["你比想像中更強大", "You're stronger than you think"]];
+(function(){
+  const list = SLOGANS.slice();
+  for (let i=list.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [list[i],list[j]]=[list[j],list[i]]; }
+  const one = list.map(([zh,en])=>`<span class="it"><b>${zh}</b><span class="en">${en}</span></span><span class="sep">⚡</span>`).join('');
+  const track = $('track');
+  track.innerHTML = one + one;
+  requestAnimationFrame(()=>{ track.style.setProperty('--dur', Math.round(track.scrollWidth/2/70)+'s'); });
+})();
 </script>
 </body>
 </html>
